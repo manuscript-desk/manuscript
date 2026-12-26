@@ -176,6 +176,7 @@ it.runIf(onMac)('ships only the signed helper and keeps its code hash when the a
     expect(await main(['--dest', directory, '--port', port], { ...realSteps, servingLauncher: () => null, buildNext: async () => 'fresh' })).toBe(0)
     const app = path.join(directory, 'Manuscript.app')
     const helper = path.join(app, 'Contents/Helpers/ManuscriptSigner')
+    expect(fs.readFileSync(path.join(app, 'Contents/Resources/AppIcon.icns')).equals(fs.readFileSync(path.resolve(import.meta.dirname, '..', 'assets', 'AppIcon.icns')))).toBe(true)
     expect(fs.readdirSync(path.dirname(helper))).toEqual(['ManuscriptSigner'])
     expect(fs.readdirSync(app, { recursive: true }).map(String).filter((file) => /TestHost|contract\.json|SignerCore\.bundle/.test(file))).toEqual([])
     expect(fs.statSync(helper).mode & 0o777).toBe(0o755)

@@ -51,6 +51,11 @@ const executable = (file: string) => {
 const nodeOnPath = () => shellPath.split(':').map((folder) => path.join(folder, 'node')).find(executable) ?? process.execPath
 
 function makeIcon(resources: string, scratch: string): void {
+  const prebuilt = path.join(appDir, 'assets', 'AppIcon.icns')
+  if (fs.existsSync(prebuilt)) {
+    fs.copyFileSync(prebuilt, path.join(resources, 'AppIcon.icns'))
+    return
+  }
   const svg = path.join(appDir, 'assets', 'icon.svg')
   run('qlmanage', ['-t', '-s', '824', '-o', scratch, svg])
   const iconset = path.join(scratch, 'AppIcon.iconset')

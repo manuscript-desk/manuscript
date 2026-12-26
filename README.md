@@ -1,4 +1,8 @@
-# Manuscript
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/lockup-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="docs/assets/lockup-light.svg">
+  <img alt="Manuscript" src="docs/assets/lockup-light.svg" height="60">
+</picture>
 
 [![License: AGPL-3.0](https://img.shields.io/badge/License-AGPL--3.0-blue.svg)](https://github.com/manuscript-desk/manuscript/blob/main/LICENSE)
 [![Local MCP](https://img.shields.io/badge/MCP-127.0.0.1%3A3000%2Fapi%2Fmcp-1f2937.svg)](#connect-your-agent-mcp)
