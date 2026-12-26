@@ -11,7 +11,7 @@ import type { Run, Spec } from '../canvas/types.ts'
 
 export const APP_ROOT = path.resolve(import.meta.dirname, '../../..')
 
-export const NODE_ARGS = ['scripts/board.ts']
+export const NODE_ARGS = ['--no-warnings=ExperimentalWarning', 'scripts/board.ts']
 
 export function tempWorkspace(): string {
   const root = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'canvas-test-')))

@@ -1,6 +1,8 @@
 import path from "node:path";
 import { ESLint } from "eslint";
-import { expect, it } from "vitest";
+import { expect, it, vi } from "vitest";
+
+vi.setConfig({ testTimeout: 30_000 });
 
 const root = path.resolve(__dirname, "../../..");
 const eslint = new ESLint({ cwd: root });

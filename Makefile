@@ -1,6 +1,9 @@
 NPX := npx --no-install
 
-.PHONY: lint typecheck test build test-mac test-skills test-lint-tools test-example pdf-reader test-pdf-jail pdf-thumb test-pdf-thumb check
+.PHONY: hygiene lint typecheck test build test-mac test-skills test-lint-tools test-example pdf-reader test-pdf-jail pdf-thumb test-pdf-thumb check
+
+hygiene:
+	node scripts/check-repo-hygiene.mjs
 
 lint:
 	npm run lint
@@ -34,9 +37,11 @@ test-lint-tools:
 	REQUIRE_LINT_TOOLS=1 REQUIRE_PDFLATEX=1 $(NPX) vitest run \
 		src/lib/figures/lint.test.ts \
 		src/lib/figures/service.test.ts \
+		src/lib/figures/place.test.ts \
 		src/lib/latex/dictionary.test.ts \
 		src/lib/research/quote-notes.test.ts \
 		src/lib/mcp/thesis-ops.test.ts \
+		src/lib/thesis/metadata.test.ts \
 		src/experiment-map/chapter/parse.test.ts
 
 test-example:
@@ -66,6 +71,7 @@ test-pdf-thumb: pdf-thumb
 	$(NPX) vitest run --maxWorkers=1 --testTimeout=60000 --hookTimeout=60000 src/lib/figures/preview-mac.test.ts
 
 check:
+	$(MAKE) hygiene
 	$(MAKE) lint
 	$(MAKE) typecheck
 	$(MAKE) test

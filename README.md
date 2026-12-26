@@ -241,6 +241,9 @@ For clients that require stdio transport, point them at `npm run mcp` (`node scr
 | `MANUSCRIPT_RESEARCH_PROFILE` | Optional absolute path outside the repository for the isolated research browser profile. |
 | `MANUSCRIPT_RESEARCH_HEADLESS` | Set to `1` to run the research browser headlessly. |
 | `MANUSCRIPT_BACKUP_DIR` | Set to `off` or an absolute local folder separate from the workspace and app data to override automatic backup location. |
+| `MANUSCRIPT_TEX_JAIL` | Internal: set by the agent shell to `scripts/tex-jail.ts` so `pdflatex`, `latexmk`, and `biber` run inside a macOS sandbox with shell escape disabled; do not set manually. |
+| `MANUSCRIPT_APP_PROCESS` | Internal: set by the macOS launcher (`mac/serve.ts`) to its own process ID to enable default automatic backup in `Manuscript.app`; do not set manually. |
+| `MANUSCRIPT_DESKTOP_SIGNER` | Internal: set by `Manuscript.app` to `1` alongside the private signer file descriptor so the launcher and research browser require `ManuscriptSigner`; do not set manually. |
 
 </details>
 
