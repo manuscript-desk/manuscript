@@ -1,0 +1,106 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  node:
+    name: Node (lint, typecheck, test, build, skills)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - uses: astral-sh/setup-uv@v5
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint
+        run: make lint
+
+      - name: Typecheck
+        run: make typecheck
+
+      - name: Unit tests
+        run: make test
+
+      - name: Production build
+        run: make build
+
+      - name: Bundled skill tests
+        run: make test-skills
+
+  latex:
+    name: LaTeX (minimal-thesis, lint tools, biber)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - uses: astral-sh/setup-uv@v5
+
+      - name: Install TeX Live and lint tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            texlive-latex-recommended \
+            texlive-latex-extra \
+            texlive-science \
+            texlive-bibtex-extra \
+            texlive-fonts-recommended \
+            texlive-lang-english \
+            biber \
+            latexmk \
+            chktex \
+            latexindent \
+            poppler-utils
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Compile minimal-thesis example
+        run: make test-example
+
+      - name: LaTeX and lint-tool tests
+        run: make test-lint-tools
+
+      - name: Bundled skill tests with TeX and Biber
+        env:
+          REQUIRE_BIBER: "1"
+          REQUIRE_LATEX: "1"
+        run: make test-skills
+
+  macos:
+    name: macOS (Swift tests, bundle tests, pdfthumb)
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Swift and macOS bundle tests
+        run: make test-mac
+
+      - name: PDF thumbnail helper tests
+        run: make test-pdf-thumb

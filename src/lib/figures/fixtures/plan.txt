@@ -1,0 +1,21 @@
+                Redraw the schematic for the thesis and mark where the perovskite absorber, the transport layer and the encapsulant sit in the stack.
+          \item \textbf{To do:}
+                Check how Figure~\ref{fig:chamber-integration} (Bench Note 2, ``Proposed inline photoluminescence integration with existing thermal chambers'') relates to the stack diagram and decide whether to merge them (Bench Note, Introduction, p.~9).
+        \end{itemize}
+  \item \textbf{To do:}
+        Explain why outdoor roof racks B, C and D are excluded from accelerated ageing, because the protocol lists all 5 chambers as candidates (Bench Note, Introduction, p.~9) while the supplement narrows the choice to 2 (Supp \S4.2).
+\end{itemize}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.85\linewidth]{supplement/perovskite-stack.png}
+  \caption{The encapsulated halide perovskite test stack: thin-film coupons are transferred from the glovebox for damp-heat ageing and optical characterisation at the test bench.
+    Barrier layers suppress moisture ingress, and the bench provides electroluminescence imaging for degradation tracking, impedance spectroscopy and lifetime extraction (Supp Figure 19, Supp Appendix, p.~26).
+  }\label{fig:supp-perovskite-stack}
+\end{figure}
+
+\subsection{What the test protocol specified}\label{sec:methods-protocol-targets}
+
+\begin{itemize}
+  \item \textbf{To do:}
+        Deliver a 1,000-hour damp-heat validation of the complete encapsulated module in outdoor test-bed conditions (Supp \S4.1).

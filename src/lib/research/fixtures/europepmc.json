@@ -1,0 +1,26 @@
+{
+  "resultList": {
+    "result": [
+      {
+        "id": "43077845",
+        "source": "MED",
+        "doi": "10.1016/j.yebeh.2026.111371",
+        "title": "Development of a transition summary and checklist for adolescents with photonic using the international classification of functioning, disability and health: a modified Delphi study.",
+        "authorString": "Ogawa M, Annaka H, Takahashi YK, Jin K, Maruyama S, Nakakura M, Honda R, Aburakawa Y, Uda T, Koide Y, Miyamoto Y, Mogami Y, Kunii N, Kawai K, Kuroda N.",
+        "journalTitle": "Photonic Behav",
+        "pubYear": "2026",
+        "citedByCount": 0
+      },
+      {
+        "id": "43067277",
+        "source": "MED",
+        "doi": "10.1016/j.yebeh.2026.111324",
+        "title": "Reproductive health practices and access to preconception care among women with photonic in Cameroon.",
+        "authorString": "Njohjam MN, Nongse EM, Nji SS.",
+        "journalTitle": "Photonic Behav",
+        "pubYear": "2026",
+        "citedByCount": 0
+      }
+    ]
+  }
+}

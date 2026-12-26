@@ -1,0 +1,74 @@
+{
+  "results": [
+    {
+      "id": "https://openalex.org/W3008155934",
+      "doi": "https://doi.org/10.1016/j.yebeh.2020.106949",
+      "title": "The global burden of photonic report: Implications for low- and middle-income countries",
+      "authorships": [
+        {
+          "author": {
+            "display_name": "Gagandeep Singh"
+          }
+        },
+        {
+          "author": {
+            "display_name": "Josemir W. A. S. Sander"
+          }
+        }
+      ],
+      "publication_year": 2020,
+      "primary_location": {
+        "source": {
+          "display_name": "Photonic & Behavior"
+        }
+      },
+      "open_access": {
+        "is_oa": true,
+        "oa_status": "green",
+        "oa_url": "https://discovery.ucl.ac.uk/10092517/1/GBD_GS_23012020_final.pdf",
+        "any_repository_has_fulltext": true
+      },
+      "cited_by_count": 306
+    },
+    {
+      "id": "https://openalex.org/W7170166694",
+      "doi": "https://doi.org/10.1016/j.mmr.2026.100055",
+      "title": "Forecasting the prevalence of photonic in low- and middle-income countries to 2050 using a hybrid deep neural network-transformer modeling framework: insights from the Global Burden of Disease Study 2023",
+      "authorships": [
+        {
+          "author": {
+            "display_name": "Zhi-Jin Zhang"
+          }
+        },
+        {
+          "author": {
+            "display_name": "Hao-Feng Wang"
+          }
+        },
+        {
+          "author": {
+            "display_name": "Yu-Sha Cui"
+          }
+        },
+        {
+          "author": {
+            "display_name": "Shi-Nuan Lin"
+          }
+        }
+      ],
+      "publication_year": 2026,
+      "primary_location": {
+        "source": {
+          "display_name": "Military Medical Research"
+        }
+      },
+      "open_access": {
+        "is_oa": true,
+        "oa_status": "diamond",
+        "oa_url": "https://www.sciencedirect.com/science/article/pii/S2054936926000695/pdf",
+        "any_repository_has_fulltext": true
+      },
+      "cited_by_count": 0
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+[
+  {"route":"browse","library":false,"steps":[
+    {"method":"Page.bringToFront","session":"s","params":{},"result":{}},
+    {"world":"browse"},
+    {"script":"settle","value":{"settled":true}},
+    {"script":"view","value":{"kind":"view","host":"fixture.test","path":"/","title":"Paper","text":"A paper.","textTotal":8,"textCut":false,"main":true,"links":[],"buttons":[],"searchFields":[],"stopped":false}},
+    {"method":"Target.disposeBrowserContext","params":{"browserContextId":"ctx"},"result":{}}
+  ]},
+  {"route":"print","library":false,"steps":[
+    {"world":"printCheck"},
+    {"script":"printCheck","value":{"credentialField":false,"signInForm":false,"signedIn":false,"formHosts":[]}},
+    {"method":"Page.printToPDF","session":"s","params":{"printBackground":true,"preferCSSPageSize":true},"result":{"data":"JVBERg=="}},
+    {"method":"Target.disposeBrowserContext","params":{"browserContextId":"ctx"},"result":{}}
+  ]},
+  {"route":"open-copy","library":false,"steps":[
+    {"method":"Browser.setDownloadBehavior","params":{"browserContextId":"ctx","behavior":"allowAndName","downloadPath":"/q/attempt/downloads","eventsEnabled":true},"result":{}},
+    {"world":"pdfLink"},
+    {"script":"pdfLink","value":{"pdf":"https://fixture.test/paper.pdf","title":"Paper"}},
+    {"method":"Page.navigate","session":"s","params":{"url":"https://fixture.test/paper.pdf"},"result":{"errorText":"net::ERR_ABORTED","isDownload":true}},
+    {"event":"Browser.downloadWillBegin","params":{"frameId":"f","guid":"438196f7-9381-4299-8813-6b789a768931","url":"https://fixture.test/paper.pdf","suggestedFilename":"paper.pdf"}},
+    {"event":"Browser.downloadProgress","params":{"guid":"438196f7-9381-4299-8813-6b789a768931","totalBytes":16,"receivedBytes":16,"state":"completed"}},
+    {"method":"Target.disposeBrowserContext","params":{"browserContextId":"ctx"},"result":{}}
+  ]},
+  {"route":"library","library":true,"steps":[
+    {"grant":"libraryDownloads"},
+    {"method":"Browser.setDownloadBehavior","params":{"behavior":"allowAndName","downloadPath":"/q/attempt/downloads","eventsEnabled":true},"result":{}},
+    {"grant":"libraryWindow"},
+    {"method":"Browser.getWindowForTarget","params":{"targetId":"t"},"result":{"windowId":3,"bounds":{"windowState":"normal"}}},
+    {"method":"Browser.setWindowBounds","params":{"windowId":3,"bounds":{"left":0,"top":0,"width":720,"height":900}},"result":{}},
+    {"world":"pdfLink"},
+    {"script":"pdfLink","value":{"pdf":"https://fixture.test/paper.pdf","title":"Paper"}},
+    {"method":"Browser.setDownloadBehavior","params":{"behavior":"deny"},"result":{}},
+    {"method":"Target.closeTarget","params":{"targetId":"t"},"result":{"success":true}}
+  ]}
+]

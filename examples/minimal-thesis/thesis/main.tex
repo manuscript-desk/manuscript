@@ -1,0 +1,29 @@
+\documentclass[12pt,a4paper,oneside]{report}
+\input{preamble}
+\input{metadata}
+
+\begin{document}
+
+\pagenumbering{roman}
+\begin{titlepage}
+  \centering
+  \vspace*{3cm}
+  {\LARGE\bfseries \thesistitle\par}
+  \vspace{0.8cm}
+  {\large \thesissubtitle\par}
+  \vspace{2cm}
+  {\large \thesisauthor\par}
+  \vfill
+  {\normalsize \thesisdate\par}
+\end{titlepage}
+
+\tableofcontents
+
+\clearpage
+\pagenumbering{arabic}
+\include{prose/introduction}
+\include{prose/chapter-1}
+
+\printbibliography[heading=bibintoc]
+
+\end{document}

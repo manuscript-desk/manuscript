@@ -1,0 +1,26 @@
+\usepackage[T1]{fontenc}
+\usepackage{amsmath}
+\usepackage{setspace}
+\ifdefined\SerifFormat
+  \usepackage{newtxtext,newtxmath}
+  \usepackage[a4paper,left=3.5cm,right=2.5cm,top=2.5cm,bottom=2.5cm]{geometry}
+  \doublespacing
+\else
+  \usepackage{lmodern}
+  \usepackage[a4paper,margin=2.5cm]{geometry}
+  \singlespacing
+\fi
+\usepackage{microtype}
+\usepackage{graphicx}
+\graphicspath{{../figures/}}
+\usepackage{booktabs}
+\usepackage{siunitx}
+\usepackage[british]{babel}
+\usepackage{csquotes}
+\usepackage[backend=biber,style=numeric-comp,sorting=none]{biblatex}
+\addbibresource{../references/library.bib}
+\usepackage{enumitem}
+\setlist{itemsep=0.2em,topsep=0.3em}
+\usepackage{xcolor}
+\usepackage[colorlinks,linkcolor=blue!50!black,urlcolor=blue!50!black,citecolor=blue!50!black]{hyperref}
+\usepackage{cleveref}

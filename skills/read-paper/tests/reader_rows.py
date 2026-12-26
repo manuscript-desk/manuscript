@@ -1,0 +1,36 @@
+"""Library texts and the key the reader finds for the DOI 10.1/x, shared by test_bib.py and test_bib_biber.py."""
+
+READER_ROWS = [
+    ("@article{k, t\u00e9t={v}, doi={10.1/x}}", "k"), ("@art\u00e9icle{k, doi={10.1/x}}", "k"), ("@article{a'b, doi={10.1/x}}", "a"),
+    ("@article{o'brien2020, doi={10.1/x}}", None), ("@article{k, doi\u00a0= {10.1/x}}", None), ("@article{k,\u2003doi = {10.1/x}}", None),
+    ("@article{k, doi \u3000= {10.1/x}}", None), ("@article\u200b{k, doi = {10.1/x}}", "k"), ("@article\u180e{k, doi = {10.1/x}}", "k"),
+    ("@article{k,\u2028doi = {10.1/x}}", "k"), ("@article{k,\x85doi = {10.1/x}}", "k"), ("@article{k, % c\u2029doi = {10.1/x}}", "k"),
+    ("@article{k,\x7f doi = {10.1/x}}", "k"), ("@article{k,\x7fdoi = {10.1/x}}", None), ("@article{k,\\@ doi = {10.1/x}}", "k"),
+    ("@article{\x7f\u00a0k, doi = {10.1/x}}", "\ufffdk"), ("@article{''\u00a0k, doi = {10.1/x}}", "\u00a0k"), ("@article{k, doi = {\n10.1/x\t}}", "k"),
+    ("@article{k, doi = {10.1/x\u00a0}}", "k"), ("\ufeff% @article{b, doi = {10.1/x}}\n", None), ("@string{jan = {10.1/x}}\n@article{k, doi = jan}", "k"),
+    ("@article{k, doi = jan}", None), ("@article{k, 0doi = {10.1/x}}", None),
+]
+VALUE_ROWS = [
+    ('@string{d = "10.1/x"}\n@article{a,\n  doi = d,\n}\n', "a"), ("@article{a,\n  doi = d,\n}\n", None),
+    ("@article{a,\n  doi = 10.1/x,\n}\n", None), ('@article{a,\n  doi = "10.1/" # {x},\n}\n', "a"),
+    ("@article{a,\n  pdf-url = {x},\n  doi = {10.1/x},\n}\n", "a"), ("@article{a,\n  doi = {10.1/x},\n  doi = {10.1/y},\n}\n", None),
+    ("@comment{@article{b, doi = {10.1/x}}}\n", None), ("@preamble{@article{b, doi = {10.1/x}}}\n", None),
+    ('@article{a,\n  title = "x}y",\n  doi = {10.1/x},\n}\n', None), ('@article{a,\n  title = "a \\" b",\n  doi = {10.1/x},\n}\n', None),
+    ("@article{a,\n  title = {Foo \\{bar},\n  doi = {10.1/x},\n}\n", None),
+    ("@article{a,\n  title = {x} junk,\n  doi = {10.1/y},\n}\n@article{b,\n  doi = {10.1/x},\n}\n", "b"),
+    ('@article{a,\n  title = "x {"} y",\n  doi = {10.1/x},\n}\n', "a"), ("@article{a,\n  doi = 10 # {.1/x},\n}\n", "a"),
+    ("@article{a,\n  title = {see @article{b, doi = {10.1/x}}} junk,\n}\n", None), ('@article{a,\n  title = "x },\n  doi = {10.1/x},\n}\n', None),
+    ("@string{Foo = {10.1/x}}\n@article{a,\n  doi = FOO,\n}\n", "a"), ("@COMMENT{see @article{b, doi = {10.1/x}}}\n", None),
+    ("@comment(a) @article{b, doi = {10.1/x}}\n", "b"), ('@preamble{"a" # {see @article{b, doi = {10.1/x}}}}\n', None),
+    ('@preamble("x") @article{b, doi = {10.1/x}}\n', "b"),
+    ("% @article{b, doi = {10.1/x}}\n@article{a,\n  doi = {10.2/y},\n}\n", None),
+    ("@article{a,\n  doi = {10.2/y},\n} % @article{b, doi = {10.1/x}}\n", None),
+    ("@article{a,\n  doi = {10.2/y},\n}x% @article{b, doi = {10.1/x}}\n", "b"),
+    ("@article{a,\n  % doi = {10.2/y},\n  title = {T}, % tail }\n  doi = {10.1/x}\n}\n", "a"),
+    ("@article(a,\n  doi = {10.1/x}\n)\n", "a"), ("@article(a,\n  doi = {10.1/x}\n}\n", "a"),
+    ("@comment(see (it) @article{b, doi = {10.1/x}})\n", None), ("@article{a,\n  title = {x} \\y,\n  doi = {10.1/x},\n}\n", "a"),
+    ("@article{a,\n  @doi = {10.1/x},\n}\n", None), ("@string{a@b = {10.1/x}}\n@article{a,\n  doi = a@b,\n}\n", "a"),
+    ("@article{\u00e9,\n  doi = {10.1/x},\n}\n@article{e\u0301,\n  doi = {10.1/y},\n}\n", "\u00e9"),
+    ("@article{e\u0301,\n  doi = {10.1/y},\n}\n@article{\u00e9,\n  doi = {10.1/x},\n}\n", None),
+    ("@article{a,\n  title = {x} {@article{b, doi = {10.1/x}}},\n}\n", None), ("@my-type{a,\n  doi = {10.1/x},\n}\n", "a"),
+]

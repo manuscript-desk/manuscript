@@ -1,0 +1,71 @@
+% $ biblatex auxiliary file $
+% $ biblatex bbl format version 3.3 $
+% Do not modify the above lines!
+%
+% This is an auxiliary file used by the 'biblatex' package.
+% This file may safely be deleted. It will be recreated by
+% biber as required.
+%
+\begingroup
+\makeatletter
+\@ifundefined{ver@biblatex.sty}
+  {\@latex@error
+     {Missing 'biblatex' package}
+     {The bibliography requires the 'biblatex' package.}
+      \aftergroup\endinput}
+  {}
+\endgroup
+
+
+\refsection{0}
+  \datalist[entry]{none/global//global/global/global}
+    \entry{song2023eeg}{article}{}{}
+      \name{author}{4}{}{%
+        {{hash=58fca5bd7ccc20c12124ab2d078b8124}{%
+           family={Song},
+           familyi={S\bibinitperiod},
+           given={Yonghao},
+           giveni={Y\bibinitperiod}}}%
+        {{hash=b0726e469c57e86f546875fa179e6826}{%
+           family={Zheng},
+           familyi={Z\bibinitperiod},
+           given={Qingqing},
+           giveni={Q\bibinitperiod}}}%
+        {{hash=80218587fa92c5b8553b7315bb0b5e1d}{%
+           family={Liu},
+           familyi={L\bibinitperiod},
+           given={Bingchuan},
+           giveni={B\bibinitperiod}}}%
+        {{hash=b77c71e31051b470efc05d6a173ad735}{%
+           family={Gao},
+           familyi={G\bibinitperiod},
+           given={Xiaorong},
+           giveni={X\bibinitperiod}}}%
+      }
+      \strng{namehash}{fd810519c3b43d4583521c651491dc9d}
+      \strng{fullhash}{f52c84b2714dfd2bd8d4eb0128fb89bf}
+      \strng{fullhashraw}{f52c84b2714dfd2bd8d4eb0128fb89bf}
+      \strng{bibnamehash}{fd810519c3b43d4583521c651491dc9d}
+      \strng{authorbibnamehash}{fd810519c3b43d4583521c651491dc9d}
+      \strng{authornamehash}{fd810519c3b43d4583521c651491dc9d}
+      \strng{authorfullhash}{f52c84b2714dfd2bd8d4eb0128fb89bf}
+      \strng{authorfullhashraw}{f52c84b2714dfd2bd8d4eb0128fb89bf}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{issn}{1558-0210}
+      \field{journaltitle}{IEEE Transactions on Neural Systems and Rehabilitation Engineering}
+      \field{title}{EEG Conformer: Convolutional Transformer for EEG Decoding and Visualization}
+      \field{volume}{31}
+      \field{year}{2023}
+      \field{pages}{710\bibrangedash 719}
+      \range{pages}{10}
+      \verb{doi}
+      \verb 10.1109/tnsre.2022.3230250
+      \endverb
+    \endentry
+  \enddatalist
+  \missing{nokey2020x}
+\endrefsection
+\endinput

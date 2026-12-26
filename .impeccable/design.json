@@ -1,0 +1,303 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-23T12:00:00Z",
+  "title": "Design System: Manuscript",
+  "extensions": {
+    "colorMeta": {
+      "primary": {
+        "role": "primary",
+        "displayName": "Focus Blue",
+        "canonical": "#1b4ed8",
+        "tonalRamp": [
+          "#0f2a78",
+          "#1639a8",
+          "#1b4ed8",
+          "#3b6af0",
+          "#6a8ff4",
+          "#9bb3f8",
+          "#c9d6fb",
+          "#eaf0fe"
+        ]
+      },
+      "written-teal": {
+        "role": "secondary",
+        "displayName": "Written Teal",
+        "canonical": "#0d9488",
+        "tonalRamp": [
+          "#073f3a",
+          "#0a5f57",
+          "#0d9488",
+          "#14b8a6",
+          "#2dd4bf",
+          "#7ae6d7",
+          "#b9f1e8",
+          "#e6faf6"
+        ]
+      },
+      "to-do-amber": {
+        "role": "secondary",
+        "displayName": "To-do Amber",
+        "canonical": "#d97706",
+        "tonalRamp": [
+          "#5c3003",
+          "#8f4d05",
+          "#d97706",
+          "#f59e0b",
+          "#fbbf24",
+          "#fcd34d",
+          "#fde68a",
+          "#fef7dc"
+        ]
+      },
+      "pointer-purple": {
+        "role": "tertiary",
+        "displayName": "Pointer Purple",
+        "canonical": "#9333ea",
+        "tonalRamp": [
+          "#3b0f66",
+          "#5f1aa3",
+          "#9333ea",
+          "#a855f7",
+          "#c084fc",
+          "#d8b4fe",
+          "#e9d5ff",
+          "#f7efff"
+        ]
+      },
+      "destructive": {
+        "role": "tertiary",
+        "displayName": "Destructive Red",
+        "canonical": "#dc2626",
+        "tonalRamp": [
+          "#6b0a10",
+          "#a3121b",
+          "#c81e1e",
+          "#dc2626",
+          "#fb6a71",
+          "#fca5a9",
+          "#fdd0d2",
+          "#fef0f0"
+        ]
+      },
+      "ground": {
+        "role": "neutral",
+        "displayName": "Page Ground",
+        "canonical": "#fcfcfc",
+        "tonalRamp": [
+          "#18181b",
+          "#27272a",
+          "#52525b",
+          "#71717b",
+          "#a1a1aa",
+          "#d4d4d8",
+          "#e4e4e7",
+          "#fcfcfc"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#27272a",
+        "tonalRamp": [
+          "#09090b",
+          "#18181b",
+          "#27272a",
+          "#3f3f46",
+          "#52525b",
+          "#71717b",
+          "#a1a1aa",
+          "#d4d4d8"
+        ]
+      },
+      "surface-muted": {
+        "role": "neutral",
+        "displayName": "Muted Surface",
+        "canonical": "#f4f4f5",
+        "tonalRamp": [
+          "#52525b",
+          "#71717b",
+          "#a1a1aa",
+          "#d4d4d8",
+          "#e4e4e7",
+          "#f4f4f5",
+          "#fafafa",
+          "#ffffff"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "title": {
+        "displayName": "Title",
+        "purpose": "Thesis title on the map."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section title on the desk."
+      },
+      "prose": {
+        "displayName": "Prose",
+        "purpose": "Section text in a 72ch column."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Rows, status lines, buttons, inputs."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Hunk meta, hints, captions."
+      },
+      "code": {
+        "displayName": "Code",
+        "purpose": "File paths, line numbers, LaTeX source, hashes."
+      }
+    },
+    "shadows": [
+      {
+        "name": "floating-md",
+        "value": "0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1)",
+        "purpose": "Menus, selects and hover cards, with a 1px foreground/10 ring."
+      },
+      {
+        "name": "floating-lg",
+        "value": "0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1)",
+        "purpose": "Sheets and sub-menus."
+      }
+    ],
+    "motion": [
+      {
+        "name": "popover-in",
+        "value": "100ms, fade and zoom 95%, slide 2",
+        "purpose": "Menus and selects open and close."
+      },
+      {
+        "name": "sheet",
+        "value": "200ms ease-in-out, fade and 2.5rem slide",
+        "purpose": "Sheets."
+      },
+      {
+        "name": "press",
+        "value": "translateY(1px) on active",
+        "purpose": "Button press."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one action that moves work forward.",
+      "html": "<button class=\"ds-btn-primary\">Save copy</button>",
+      "css": ".ds-btn-primary{background:var(--primary,#1b4ed8);color:#fff;height:32px;padding:0 10px;border:1px solid transparent;border-radius:10px;font:500 14px/1 Geist,system-ui,sans-serif;cursor:pointer;transition:background .15s}.ds-btn-primary:hover{background:color-mix(in oklch,#1b4ed8 80%,transparent)}.ds-btn-primary:focus-visible{outline:none;box-shadow:0 0 0 3px color-mix(in oklch,#1b4ed8 50%,transparent)}.ds-btn-primary:active{transform:translateY(1px)}"
+    },
+    {
+      "name": "Keep Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Extra-small outline button that keeps a change.",
+      "html": "<button class=\"ds-btn-keep\"><svg width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20 6 9 17l-5-5\"/></svg>Keep</button>",
+      "css": ".ds-btn-keep{display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 8px;border:1px solid #e4e4e7;border-radius:8px;background:#fcfcfc;color:#27272a;font:500 12px/1 Geist,system-ui,sans-serif;cursor:pointer}.ds-btn-keep:hover{background:#f4f4f5}.ds-btn-keep:focus-visible{outline:none;border-color:#1b4ed8;box-shadow:0 0 0 3px color-mix(in oklch,#1b4ed8 50%,transparent)}"
+    },
+    {
+      "name": "Undo Button",
+      "kind": "button",
+      "refersTo": "button-ghost-hover",
+      "description": "Extra-small ghost button that undoes a change.",
+      "html": "<button class=\"ds-btn-undo\">Undo</button>",
+      "css": ".ds-btn-undo{height:24px;padding:0 8px;border:1px solid transparent;border-radius:8px;background:transparent;color:#27272a;font:500 12px/1 Geist,system-ui,sans-serif;cursor:pointer}.ds-btn-undo:hover{background:#f4f4f5}.ds-btn-undo:focus-visible{outline:none;box-shadow:0 0 0 3px color-mix(in oklch,#1b4ed8 50%,transparent)}"
+    },
+    {
+      "name": "Commit Message Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Single-line field.",
+      "html": "<input class=\"ds-input\" value=\"Draft Introduction\" aria-label=\"Commit message\">",
+      "css": ".ds-input{height:32px;width:260px;padding:4px 10px;border:1px solid #d4d4d8;border-radius:10px;background:transparent;color:#27272a;font:400 14px Geist,system-ui,sans-serif;outline:none}.ds-input:focus-visible{border-color:#1b4ed8;box-shadow:0 0 0 3px color-mix(in oklch,#1b4ed8 50%,transparent)}"
+    },
+    {
+      "name": "State Label",
+      "kind": "chip",
+      "refersTo": "colors.written-teal",
+      "description": "Plain muted word with a 6px state dot.",
+      "html": "<span class=\"ds-state\"><i class=\"ds-dot ds-dot-drafting\"></i>Drafting</span> <span class=\"ds-state\"><i class=\"ds-dot ds-dot-written\"></i>Written</span>",
+      "css": ".ds-state{display:inline-flex;align-items:center;gap:8px;font:400 14px Geist,system-ui,sans-serif;color:#71717b;margin-right:16px}.ds-dot{width:6px;height:6px;border-radius:9999px;display:inline-block}.ds-dot-drafting{background:#d97706}.ds-dot-written{background:#0d9488}"
+    },
+    {
+      "name": "Change Hunk",
+      "kind": "custom",
+      "refersTo": "hunk-row",
+      "description": "One reviewable change: old text struck through, new text underlined.",
+      "html": "<div class=\"ds-hunk\" tabindex=\"0\"><div class=\"ds-hunk-head\"><span class=\"ds-line\">line 12</span><span><button class=\"ds-btn-keep\">Keep</button> <button class=\"ds-btn-undo\">Undo</button></span></div><del class=\"ds-del\">The model was trained on a small set.</del><ins class=\"ds-ins\">The model was trained on 1,200 scans.</ins></div>",
+      "css": ".ds-hunk{width:360px;padding:12px;border:1px solid #e4e4e7;border-radius:10px;font:400 14px/24px Geist,system-ui,sans-serif;color:#27272a;outline:none}.ds-hunk:focus-visible{background:#f4f4f5;box-shadow:inset 0 0 0 2px #1b4ed8}.ds-hunk-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.ds-line{font:400 12px Geist Mono,monospace;color:#71717b}.ds-del{display:block;margin:0 -4px;padding:0 4px;border-radius:6px;background:rgb(251 44 54/.1);text-decoration:line-through;text-decoration-color:#fb2c36}.ds-ins{display:block;margin:6px -4px 0;padding:0 4px;border-radius:6px;background:rgb(13 148 136/.1);text-decoration:underline;text-decoration-color:rgb(13 148 136/.6);text-underline-offset:4px}.ds-btn-keep{height:24px;padding:0 8px;border:1px solid #e4e4e7;border-radius:8px;background:#fcfcfc;font:500 12px Geist,sans-serif}.ds-btn-undo{height:24px;padding:0 8px;border:0;border-radius:8px;background:transparent;font:500 12px Geist,sans-serif}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Ruled Page",
+    "overview": "Manuscript is standard shadcn base-nova, kept plain on purpose. The author asked for standard shadcn styling, minimalism and intentional text. The bar is the shadcn examples, the Vercel dashboard and Notion. There is no custom visual world: the craft lives in the words, the states and the keep-or-undo review.",
+    "keyCharacteristics": [
+      "Standard shadcn/ui parts; the app adds layout and text, not a new look.",
+      "Hairline separators and one bordered, divided list for hunks; no cards around lists.",
+      "Five hues, each with one job; neutrals follow shadcn zinc so hovers stay visible.",
+      "Light and dark themes with the same roles.",
+      "Agent text always renders through Vercel AI Elements."
+    ],
+    "rules": [
+      {
+        "name": "The Meaning-Only Colour Rule",
+        "body": "A hue appears only where it names a state: teal for written or kept, amber for to do or drafting, red for errors and deletions, blue for the author's focus and selection, purple for the change the agent points at.",
+        "section": "colors"
+      },
+      {
+        "name": "The Plain Words Rule",
+        "body": "State words stay foreground or muted foreground. The state is carried by a 6px dot or an icon beside the word, never by coloured small text.",
+        "section": "colors"
+      },
+      {
+        "name": "The Zinc Hover Rule",
+        "body": "Neutral surfaces keep a visible step from the ground, so a hover or selected row can be seen.",
+        "section": "colors"
+      },
+      {
+        "name": "The Mono-For-Code Rule",
+        "body": "Geist Mono marks text that is code or a path. It is never used to make prose look technical.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tabular Numbers Rule",
+        "body": "Counts and line numbers use tabular figures so columns align.",
+        "section": "typography"
+      },
+      {
+        "name": "The Hairline Over Card Rule",
+        "body": "Group rows with separators or one bordered, divided list. Do not wrap each item in a card.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do use standard shadcn parts and classes before writing new ones.",
+      "Do give each hue one job and keep to the Meaning-Only Colour Rule.",
+      "Do write state as a plain word in foreground or muted foreground, with a dot or icon beside it.",
+      "Do use Geist Mono only for paths, line numbers, LaTeX and hashes.",
+      "Do separate with hairlines and keep lists as tables or one divided list.",
+      "Do render all agent text through AI Elements.",
+      "Do keep every surface usable in both light and dark themes."
+    ],
+    "donts": [
+      "Don't colour state words; use a dot, icon or fill instead.",
+      "Don't put cards around list items.",
+      "Don't use primary blue for anything other than the one forward action, the focus ring and selection.",
+      "Don't use purple for anything except the change the agent points at.",
+      "Don't add a decorative second typeface or custom shadows."
+    ]
+  }
+}

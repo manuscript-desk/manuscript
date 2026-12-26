@@ -1,0 +1,80 @@
+{
+  "version": 1,
+  "preset": "nature",
+  "name": "Nature Portfolio",
+  "description": "Seeded from Nature Portfolio artwork guidelines: 89 mm and 183 mm column widths, 5 to 7 pt Helvetica or Arial text, 8 pt bold lowercase panel labels, thin vector strokes, no chart junk, and colour-blind-safe palettes.",
+  "dimensions": {
+    "unit": "mm",
+    "singleColumnMm": 89,
+    "oneAndHalfColumnMm": 120,
+    "doubleColumnMm": 183,
+    "maxHeightMm": 170,
+    "defaultAspectRatio": 0.72
+  },
+  "typography": {
+    "fontFamily": [
+      "Helvetica",
+      "Arial",
+      "DejaVu Sans"
+    ],
+    "axisLabelPt": 7,
+    "tickLabelPt": 6,
+    "legendPt": 6,
+    "annotationPt": 6,
+    "titlePt": 7,
+    "panelLabelPt": 8,
+    "panelLabelWeight": "bold",
+    "panelLabelCase": "lowercase",
+    "embedFonts": true
+  },
+  "strokes": {
+    "axisLinePt": 0.5,
+    "dataLinePt": 1,
+    "gridLinePt": 0.35,
+    "tickWidthPt": 0.5,
+    "tickLengthPt": 2.5,
+    "tickDirection": "out",
+    "minorTicks": false,
+    "spines": {
+      "top": false,
+      "right": false,
+      "bottom": true,
+      "left": true
+    },
+    "grid": "none"
+  },
+  "palette": {
+    "name": "Okabe-Ito",
+    "colorblindSafe": true,
+    "grayscaleSafe": true,
+    "categorical": [
+      "#0072B2",
+      "#D55E00",
+      "#009E73",
+      "#CC79A7",
+      "#E69F00",
+      "#56B4E9",
+      "#000000"
+    ],
+    "sequential": "viridis",
+    "diverging": "RdBu_r",
+    "background": "#FFFFFF",
+    "foreground": "#111111",
+    "muted": "#595959"
+  },
+  "export": {
+    "preferredFormat": "pdf",
+    "rasterDpi": 450,
+    "lineArtDpi": 600,
+    "colorMode": "RGB",
+    "tightLayout": true
+  },
+  "conventions": {
+    "showIndividualPoints": true,
+    "errorBarDefinitionRequired": true,
+    "avoidDualAxes": true,
+    "directLabelingPreferred": true,
+    "legendFrame": false,
+    "customNotes": "Design every figure at exact print dimensions so LaTeX never rescales fonts. Report exact n, statistical test and error bar definition in the caption. Aggregate counts only (minimum cell size 5; never plot subject or session identifiers)."
+  }
+}

@@ -1,0 +1,6 @@
+use File::Path qw(make_path);
+$pdf_mode = 1;
+$pdflatex = 'pdflatex -synctex=1 -interaction=nonstopmode -file-line-error %O %S';
+$bibtex_use = 2;
+$out_dir = $ENV{'THESIS_OUT'} || 'build';
+make_path("$out_dir/prose");

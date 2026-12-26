@@ -1,0 +1,7 @@
+defaultIndent: "  "
+onlyOneBackUp: 1
+modifyLineBreaks:
+  oneSentencePerLine:
+    manipulateSentences: 1
+    removeSentenceLineBreaks: 0
+    textWrapSentences: 0

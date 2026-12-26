@@ -1,0 +1,348 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-19T05:02:24.353978+00:00",
+  "title": "Design System: Experiment Map",
+  "extensions": {
+    "colorMeta": {
+      "background": {
+        "role": "neutral",
+        "displayName": "White Ground",
+        "canonical": "oklch(1 0 0)",
+        "tonalRamp": [
+          "oklch(15% 0 0)",
+          "oklch(25% 0 0)",
+          "oklch(35% 0 0)",
+          "oklch(45% 0 0)",
+          "oklch(55% 0 0)",
+          "oklch(70% 0 0)",
+          "oklch(85% 0 0)",
+          "oklch(95% 0 0)"
+        ]
+      },
+      "foreground": {
+        "role": "neutral",
+        "displayName": "Soft Ink",
+        "canonical": "oklch(0.145 0 0)",
+        "tonalRamp": [
+          "oklch(15% 0 0)",
+          "oklch(25% 0 0)",
+          "oklch(35% 0 0)",
+          "oklch(45% 0 0)",
+          "oklch(55% 0 0)",
+          "oklch(70% 0 0)",
+          "oklch(85% 0 0)",
+          "oklch(95% 0 0)"
+        ]
+      },
+      "primary": {
+        "role": "primary",
+        "displayName": "Near-Black Ink",
+        "canonical": "oklch(0.205 0 0)",
+        "tonalRamp": [
+          "oklch(15% 0 0)",
+          "oklch(25% 0 0)",
+          "oklch(35% 0 0)",
+          "oklch(45% 0 0)",
+          "oklch(55% 0 0)",
+          "oklch(70% 0 0)",
+          "oklch(85% 0 0)",
+          "oklch(95% 0 0)"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Pale Wash",
+        "canonical": "oklch(0.97 0 0)",
+        "tonalRamp": [
+          "oklch(15% 0 0)",
+          "oklch(25% 0 0)",
+          "oklch(35% 0 0)",
+          "oklch(45% 0 0)",
+          "oklch(55% 0 0)",
+          "oklch(70% 0 0)",
+          "oklch(85% 0 0)",
+          "oklch(95% 0 0)"
+        ]
+      },
+      "muted-foreground": {
+        "role": "neutral",
+        "displayName": "Quiet Grey",
+        "canonical": "oklch(0.556 0 0)",
+        "tonalRamp": [
+          "oklch(15% 0 0)",
+          "oklch(25% 0 0)",
+          "oklch(35% 0 0)",
+          "oklch(45% 0 0)",
+          "oklch(55% 0 0)",
+          "oklch(70% 0 0)",
+          "oklch(85% 0 0)",
+          "oklch(95% 0 0)"
+        ]
+      },
+      "border": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "oklch(0.922 0 0)",
+        "tonalRamp": [
+          "oklch(15% 0 0)",
+          "oklch(25% 0 0)",
+          "oklch(35% 0 0)",
+          "oklch(45% 0 0)",
+          "oklch(55% 0 0)",
+          "oklch(70% 0 0)",
+          "oklch(85% 0 0)",
+          "oklch(95% 0 0)"
+        ]
+      },
+      "status-fail": {
+        "role": "status",
+        "displayName": "Fail Red",
+        "canonical": "oklch(0.52 0.2 27)",
+        "tonalRamp": [
+          "oklch(15% 0.080 27)",
+          "oklch(25% 0.200 27)",
+          "oklch(35% 0.200 27)",
+          "oklch(45% 0.200 27)",
+          "oklch(55% 0.200 27)",
+          "oklch(70% 0.200 27)",
+          "oklch(85% 0.200 27)",
+          "oklch(95% 0.080 27)"
+        ]
+      },
+      "status-open": {
+        "role": "status",
+        "displayName": "Open Amber",
+        "canonical": "oklch(0.52 0.13 58)",
+        "tonalRamp": [
+          "oklch(15% 0.052 58)",
+          "oklch(25% 0.130 58)",
+          "oklch(35% 0.130 58)",
+          "oklch(45% 0.130 58)",
+          "oklch(55% 0.130 58)",
+          "oklch(70% 0.130 58)",
+          "oklch(85% 0.130 58)",
+          "oklch(95% 0.052 58)"
+        ]
+      },
+      "status-void": {
+        "role": "status",
+        "displayName": "Void Grey",
+        "canonical": "oklch(0.52 0 0)",
+        "tonalRamp": [
+          "oklch(15% 0 0)",
+          "oklch(25% 0 0)",
+          "oklch(35% 0 0)",
+          "oklch(45% 0 0)",
+          "oklch(55% 0 0)",
+          "oklch(70% 0 0)",
+          "oklch(85% 0 0)",
+          "oklch(95% 0 0)"
+        ]
+      },
+      "status-not-run": {
+        "role": "status",
+        "displayName": "Not-Run Grey",
+        "canonical": "oklch(0.52 0 0)",
+        "tonalRamp": [
+          "oklch(15% 0 0)",
+          "oklch(25% 0 0)",
+          "oklch(35% 0 0)",
+          "oklch(45% 0 0)",
+          "oklch(55% 0 0)",
+          "oklch(70% 0 0)",
+          "oklch(85% 0 0)",
+          "oklch(95% 0 0)"
+        ]
+      },
+      "status-killed": {
+        "role": "status",
+        "displayName": "Killed Ink",
+        "canonical": "oklch(0.205 0 0)",
+        "tonalRamp": [
+          "oklch(15% 0 0)",
+          "oklch(25% 0 0)",
+          "oklch(35% 0 0)",
+          "oklch(45% 0 0)",
+          "oklch(55% 0 0)",
+          "oklch(70% 0 0)",
+          "oklch(85% 0 0)",
+          "oklch(95% 0 0)"
+        ]
+      },
+      "status-pass": {
+        "role": "status",
+        "displayName": "Pass Green",
+        "canonical": "oklch(0.5 0.12 163)",
+        "tonalRamp": [
+          "oklch(15% 0.048 163)",
+          "oklch(25% 0.120 163)",
+          "oklch(35% 0.120 163)",
+          "oklch(45% 0.120 163)",
+          "oklch(55% 0.120 163)",
+          "oklch(70% 0.120 163)",
+          "oklch(85% 0.120 163)",
+          "oklch(95% 0.048 163)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "title": {
+        "displayName": "Title",
+        "purpose": "App title."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Sheet and board text."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Chips, lanes, eras, badges, axis."
+      }
+    },
+    "shadows": [
+      {
+        "name": "xs",
+        "value": "0 1px 2px 0 rgb(0 0 0 / 0.05)",
+        "purpose": "Timeline chips."
+      },
+      {
+        "name": "sm",
+        "value": "0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1)",
+        "purpose": "Board sticky notes."
+      },
+      {
+        "name": "md",
+        "value": "0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1)",
+        "purpose": "Note toolbar."
+      }
+    ],
+    "motion": [
+      {
+        "name": "transition-all",
+        "value": "150ms default Tailwind ease",
+        "purpose": "Button and badge state changes."
+      },
+      {
+        "name": "press",
+        "value": "translateY(1px)",
+        "purpose": "Active button press."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "md",
+        "value": "768px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-default",
+      "description": "Near-black filled action.",
+      "html": "<button class=\"ds-btn-primary\">Add note</button>",
+      "css": ".ds-btn-primary{height:32px;padding:0 10px;border:1px solid transparent;border-radius:8px;background:oklch(0.205 0 0);color:oklch(0.985 0 0);font:500 14px 'Geist Variable',sans-serif;cursor:pointer;transition:all .15s}.ds-btn-primary:hover{background:oklch(0.205 0 0 / .8)}.ds-btn-primary:focus-visible{outline:none;border-color:oklch(0.708 0 0);box-shadow:0 0 0 3px oklch(0.708 0 0 / .5)}.ds-btn-primary:active{transform:translateY(1px)}"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Hairline-bordered secondary action.",
+      "html": "<button class=\"ds-btn-outline\">Show gaps</button>",
+      "css": ".ds-btn-outline{height:32px;padding:0 10px;border:1px solid oklch(0.922 0 0);border-radius:8px;background:#fff;color:oklch(0.145 0 0);font:500 14px 'Geist Variable',sans-serif;cursor:pointer;transition:all .15s}.ds-btn-outline:hover{background:oklch(0.97 0 0)}.ds-btn-outline:focus-visible{outline:none;border-color:oklch(0.708 0 0);box-shadow:0 0 0 3px oklch(0.708 0 0 / .5)}"
+    },
+    {
+      "name": "Search Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Header search field.",
+      "html": "<input class=\"ds-input\" placeholder=\"Search experiments\">",
+      "css": ".ds-input{height:32px;width:224px;padding:4px 10px;border:1px solid oklch(0.922 0 0);border-radius:8px;background:transparent;font:400 14px 'Geist Variable',sans-serif;color:oklch(0.145 0 0)}.ds-input::placeholder{color:oklch(0.556 0 0)}.ds-input:focus-visible{outline:none;border-color:oklch(0.708 0 0);box-shadow:0 0 0 3px oklch(0.708 0 0 / .5)}"
+    },
+    {
+      "name": "Status Badge (fail)",
+      "kind": "chip",
+      "refersTo": "badge",
+      "description": "Quiet tinted status pill; other statuses swap colour.",
+      "html": "<span class=\"ds-badge\">Fail</span>",
+      "css": ".ds-badge{display:inline-flex;align-items:center;height:20px;padding:2px 8px;border-radius:999px;background:oklch(0.52 0.2 27 / .1);color:oklch(0.52 0.2 27);font:500 12px 'Geist Variable',sans-serif}"
+    },
+    {
+      "name": "Not-Run Badge",
+      "kind": "chip",
+      "refersTo": "badge",
+      "description": "Dashed outline means not yet real.",
+      "html": "<span class=\"ds-badge-nr\">Not run</span>",
+      "css": ".ds-badge-nr{display:inline-flex;align-items:center;height:20px;padding:2px 8px;border-radius:999px;border:1px dashed oklch(0.922 0 0);color:oklch(0.556 0 0);font:500 12px 'Geist Variable',sans-serif}"
+    },
+    {
+      "name": "Experiment Chip",
+      "kind": "card",
+      "refersTo": "chip",
+      "description": "Compact timeline chip with a missing-owner slot.",
+      "html": "<button class=\"ds-chip\"><span class=\"ds-chip-t\">Baseline annealing on Perovskite-A</span><span class=\"ds-chip-m\">CNN, Perovskite-A</span></button>",
+      "css": ".ds-chip{display:flex;flex-direction:column;gap:2px;width:196px;height:44px;padding:4px 8px;text-align:left;border:1px solid oklch(0.922 0 0);border-radius:10px;background:#fff;box-shadow:0 1px 2px 0 rgb(0 0 0 / .05);font-family:'Geist Variable',sans-serif;cursor:pointer;transition:background-color .15s,border-color .15s}.ds-chip:hover{background:oklch(0.97 0 0);border-color:oklch(0.145 0 0 / .3)}.ds-chip:focus-visible{outline:none;border-color:oklch(0.708 0 0);box-shadow:0 0 0 3px oklch(0.708 0 0 / .5)}.ds-chip-t{font-size:12px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ds-chip-m{font-size:12px;color:oklch(0.556 0 0)}"
+    },
+    {
+      "name": "Missing Slot",
+      "kind": "custom",
+      "refersTo": "chip",
+      "description": "Dashed amber outline for a missing value.",
+      "html": "<span class=\"ds-slot\">no dataset</span>",
+      "css": ".ds-slot{display:inline-block;padding:0 4px;border:1px dashed oklch(0.52 0.13 58);border-radius:4px;color:oklch(0.52 0.13 58);font:400 12px 'Geist Variable',sans-serif}"
+    },
+    {
+      "name": "Sticky Note",
+      "kind": "card",
+      "refersTo": "chip",
+      "description": "Yellow board note.",
+      "html": "<div class=\"ds-note\">Run thermal-cycling sweep on Perovskite-B</div>",
+      "css": ".ds-note{width:200px;padding:8px;border:1px solid #fef08a;border-radius:10px;background:#fef9c3;color:#171717;box-shadow:0 1px 3px 0 rgb(0 0 0 / .1);font:400 14px 'Geist Variable',sans-serif}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Lab Wall Chart",
+    "overview": "This is plain shadcn/ui on the neutral base colour, played straight. Time runs left to right. Every experiment sits on its line of work at its month, so gaps in time, owners and evidence show at a glance. The look is Vercel-crisp in badges and type, and Notion-soft on the board and notes.",
+    "keyCharacteristics": [
+      "Neutral greys on white, Geist Variable throughout.",
+      "Hairline 1px borders carry structure; shadows are almost absent.",
+      "Status is a six-value tinted vocabulary; \"missing\" is always a dashed outline.",
+      "Radius 0.625rem as the base; badges are fully pill-shaped."
+    ],
+    "rules": [
+      {
+        "name": "The Dashed Means Missing Rule",
+        "body": "A dashed outline means a slot is empty or a thing is not yet real: missing owner, dataset, model, hand-off connector, not-run badge, planned-experiment card. Never use dashes for decoration.",
+        "section": "colors"
+      },
+      {
+        "name": "The Quiet Tint Rule",
+        "body": "Status badges use the colour at 10% fill with full-strength text. Only \"killed\" is a solid fill.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tabular Numbers Rule",
+        "body": "Dates, counts and months use the tabular class so columns line up.",
+        "section": "typography"
+      },
+      {
+        "name": "The Hairline First Rule",
+        "body": "Separate with a border or a pale wash before reaching for a shadow.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do use shadcn/ui and React Flow UI parts and the neutral tokens before anything custom.",
+      "Do show every missing value by name (\"no owner\", \"no dataset\", \"no model\") in muted italic, outlined dashed amber when Show gaps is on.",
+      "Do keep status as icon plus label, never colour alone.",
+      "Do use 12px labels with tabular numbers for dense data."
+    ],
+    "donts": [
+      "Don't build big stat cards or an era-by-era card shelf that hides time.",
+      "Don't invent a value that the source does not hold.",
+      "Don't add accent colours outside the six status colours and the sticky-note tints.",
+      "Don't use shadows to separate surfaces that a hairline can separate."
+    ]
+  }
+}

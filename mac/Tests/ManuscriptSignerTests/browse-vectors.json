@@ -1,0 +1,89 @@
+[
+  {
+    "request": {
+      "op": "settle"
+    },
+    "canonical": "{\"op\":\"settle\"}"
+  },
+  {
+    "request": {
+      "signInHosts": [
+        "a-1.example"
+      ],
+      "epoch": 1,
+      "op": "view"
+    },
+    "canonical": "{\"op\":\"view\",\"epoch\":1,\"signInHosts\":[\"a-1.example\"]}"
+  },
+  {
+    "request": {
+      "epoch": 1000000,
+      "op": "inspect",
+      "ref": "999999:l9999",
+      "signInHosts": []
+    },
+    "canonical": "{\"op\":\"inspect\",\"ref\":\"999999:l9999\",\"epoch\":1000000,\"signInHosts\":[]}"
+  },
+  {
+    "request": {
+      "href": null,
+      "op": "click",
+      "ref": "2:b2",
+      "epoch": 3,
+      "signInHosts": []
+    },
+    "canonical": "{\"op\":\"click\",\"ref\":\"2:b2\",\"href\":null,\"epoch\":3,\"signInHosts\":[]}"
+  },
+  {
+    "request": {
+      "op": "type",
+      "submit": true,
+      "ref": "1:s1",
+      "text": "café é 😀/ ",
+      "signInHosts": [
+        "x.test"
+      ],
+      "epoch": 1
+    },
+    "canonical": "{\"op\":\"type\",\"ref\":\"1:s1\",\"text\":\"café é 😀/ \",\"submit\":true,\"epoch\":1,\"signInHosts\":[\"x.test\"]}"
+  },
+  {
+    "request": {
+      "op": "type",
+      "submit": true,
+      "ref": "1:s1",
+      "text": "quote\" slash/ \\ controls:\b\t\n\f\r\u0000\u000b\u001f",
+      "signInHosts": [
+        "x.test"
+      ],
+      "epoch": 1
+    },
+    "canonical": "{\"op\":\"type\",\"ref\":\"1:s1\",\"text\":\"quote\\\" slash/ \\\\ controls:\\b\\t\\n\\f\\r\\u0000\\u000b\\u001f\",\"submit\":true,\"epoch\":1,\"signInHosts\":[\"x.test\"]}"
+  },
+  {
+    "request": {
+      "op": "type",
+      "submit": true,
+      "ref": "1:s1",
+      "text": "\ud800",
+      "signInHosts": [
+        "x.test"
+      ],
+      "epoch": 1
+    },
+    "canonical": "{\"op\":\"type\",\"ref\":\"1:s1\",\"text\":\"\\ud800\",\"submit\":true,\"epoch\":1,\"signInHosts\":[\"x.test\"]}"
+  },
+  {
+    "request": {
+      "op": "type",
+      "submit": true,
+      "ref": "1:s1",
+      "text": "\udfff",
+      "signInHosts": [
+        "x.test"
+      ],
+      "epoch": 1
+    },
+    "canonical": "{\"op\":\"type\",\"ref\":\"1:s1\",\"text\":\"\\udfff\",\"submit\":true,\"epoch\":1,\"signInHosts\":[\"x.test\"]}"
+  }
+]

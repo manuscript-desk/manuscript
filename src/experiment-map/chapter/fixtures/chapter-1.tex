@@ -1,0 +1,91 @@
+\chapter{Accelerated Ageing Study}\label{chap:ch1}
+
+\section{Experiment Map}
+
+\subsection{October 2024: Initial Benchmarks}
+\begin{itemize}
+  \item \textbf{Context:} Baseline damp-heat benchmarks with Morgan and Chen.
+  \item \textbf{Alumina Barrier Baseline} (2024-10-12)
+        \begin{itemize}
+          \item \textbf{Question:} Does an atomic-layer alumina barrier suppress halide loss on Bench-A?
+          \item \textbf{Owner:} Alex Morgan and Mei Chen.
+          \item \textbf{Dataset:} Bench-A.
+          \item \textbf{Model:} Alumina-ALD, Glass-Seal.
+          \item \textbf{Setup:} Morgan and Chen evaluated Alumina-ALD and Glass-Seal cells on Bench-A.
+          \item \textbf{Result:} Figure~\ref{fig:bm-1} and Figure~\ref{fig:bm-2} summarise 1000-hour retention.
+          \item \textbf{Verdict:} Pass.
+          \item \textbf{Rerun notes:} Check Table~\ref{tab:bm-5} before quoting.
+          \item \textbf{To do:} Verify calibration on held-out chambers.
+        \end{itemize}
+        \begin{figure}
+          \includegraphics[width=\linewidth]{benchmarks/bm-fig-01.png}
+          \caption{TR Figure 1: \emph{Baseline} retention curve on Bench-A.}\label{fig:bm-1}
+        \end{figure}
+        \begin{figure}
+          \includegraphics[width=0.85\linewidth]{benchmarks/bm-fig-02.png}
+          \caption{\label{fig:bm-2}
+            TR Figure 2: End-to-end ageing workflow.
+          }
+        \end{figure}
+        \begin{table}
+          \caption{TR Table 5: Failure-mode matrix on held-out batches.}
+          \includegraphics[width=0.85\linewidth]{benchmarks/bm-tab-05.png
+          }\label{tab:bm-5}
+        \end{table}
+  \item \textbf{Edge Ingress Probe} (2024{-}10{-}15 to 2024{-}10{-}20)
+        \begin{itemize}
+          \item \textbf{Question:} Does unsealed edge overlap inflate dry-heat retention?
+          \item \textbf{Setup:} Split check on sealed versus unsealed cell edges.
+          \item \textbf{Result:} Inflated scores disappeared after edge-disjoint batching.
+          \item \textbf{Verdict:} Do not cite; batch overlap invalidates the split.
+        \end{itemize}
+\end{itemize}
+
+\subsection{January to May 2025: Polymer Caps}
+\begin{itemize}
+  \item \textbf{Polymer External Check}
+        \begin{itemize}
+          \item \textbf{Question:} Does a polymer cap transfer to the Bench-B chamber?
+          \item \textbf{Owner:} Mei Chen.
+          \item \textbf{Dataset:} Bench-B.
+          \item \textbf{Model:} Polymer-Cap.
+          \item \textbf{Setup:} Chen evaluated Polymer-Cap cells on Bench-B.
+          \item \textbf{Result:} Retention dropped below target.
+          \item \textbf{Verdict:} Fail on cross-chamber retention.
+        \end{itemize}
+  \item \textbf{Polymer External Check} (2025-03-04)
+        \begin{itemize}
+          \item \textbf{Question:} Can a thicker polymer cap recover retention?
+          \item \textbf{Verdict:} Killed after chamber budget cap.
+        \end{itemize}
+\end{itemize}
+
+\subsection{September to November 2026: Bilayer Programme}
+
+\subsubsection{Bilayer Sweep}
+\begin{itemize}
+  \item \textbf{Bilayer A{-}-B Arm} (2026-10-05)
+        \begin{itemize}
+          \item \textbf{Question:} Does the bilayer stack beat single-layer alumina on Bench-C?
+          \item \textbf{Dataset:} Bench-C.
+          \item \textbf{Model:} Bilayer-v1.
+          \item \textbf{Setup:} Pre-registered bilayer sweep over Bench-C cells.
+          \item \textbf{Verdict:} Not run yet.
+        \end{itemize}
+\end{itemize}
+
+\subsection{December 2026: Humidity Screening}
+\begin{itemize}
+  \item \textbf{Humidity Cohort Audit} (2026-12-02)
+        \begin{itemize}
+          \item \textbf{Question:} Are humidity sensor logs consistent across chambers?
+          \item \textbf{Dataset:} Chamber-D.
+          \item \textbf{Setup:} Metadata audit over Chamber-D exports.
+          \item \textbf{Verdict:} No pass recorded yet.
+        \end{itemize}
+\end{itemize}
+
+\section{Summary}
+\begin{itemize}
+  \item \textbf{Ignored Section Entry}
+\end{itemize}
