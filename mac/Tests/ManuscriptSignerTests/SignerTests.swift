@@ -178,12 +178,13 @@ private struct FixturePolicy: ChromePolicy {
     try #require(appFD >= 0 && nodeFD >= 0)
     let done = DispatchGroup()
     done.enter()
-    DispatchQueue.global().async {
+    // Run the blocking poll loop on an OS thread so it cannot starve behind Swift Testing's cooperative pool on small runners.
+    Thread.detachNewThread {
         _ = Signer.run(arguments: ["--app-fd", String(appFD), "--node-fd", String(nodeFD)],
                        policy: FixturePolicy(binary: "/bin/sleep", args: ["60"]))
         done.leave()
     }
-    defer { shutdown(app.fd, SHUT_RDWR); #expect(done.wait(timeout: .now() + 30) == .success) }
+    defer { shutdown(app.fd, SHUT_RDWR); shutdown(node.fd, SHUT_RDWR); #expect(done.wait(timeout: .now() + 30) == .success) }
     let config = SignerConfiguration(profile: profile, repo: repo.path, server: getpid(), started: try #require(processStart(getpid())))
     try app.writeAll(JSONEncoder().encode(config) + Data([10]))
     try node.nonblocking()

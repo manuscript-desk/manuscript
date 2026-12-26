@@ -190,7 +190,7 @@ describe("unprintable", () => {
     try {
       for (const [name, head] of BUILD_FORMATS) {
         writeDocument(dir, name, head, body);
-        expect(runPdflatex(dir, name).match(/not set up for use with LaTeX|Missing character|^! /gm), name).toBeNull();
+        expect(runPdflatex(dir, name).match(/^.*(?:not set up for use with LaTeX|Missing character).*$|^! .*$/gm), name).toBeNull();
       }
     } finally {
       fs.rmSync(dir, { recursive: true, force: true });
