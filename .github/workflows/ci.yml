@@ -17,10 +17,10 @@ env:
   TINYTEX_PACKAGES: babel-english biber biblatex carlisle cleveref csquotes enumitem fontaxes kastrup latexindent logreq microtype mweights newtx newtxtt oberdiek setspace siunitx tex-gyre translations txfonts xpatch xstring
 
 jobs:
-  node:
-    name: Node (hygiene, lint, typecheck, test, build, skills)
+  node-checks:
+    name: Node (hygiene, lint, typecheck, build, skills)
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
 
@@ -45,14 +45,71 @@ jobs:
       - name: Typecheck
         run: make typecheck
 
-      - name: Unit tests
-        run: make test
-
       - name: Production build
         run: make build
 
       - name: Bundled skill tests
         run: make test-skills
+
+  node-unit:
+    name: Node unit tests (core)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Core unit tests
+        run: >-
+          npx --no-install vitest run
+          --exclude 'src/lib/browser/browse-*.test.ts'
+          --exclude 'src/lib/browser/engine-lifecycle-*.test.ts'
+          --exclude 'src/lib/research/open-copy.test.ts'
+
+  node-browser:
+    name: Node browser tests (shard ${{ matrix.shard }}/2)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - shard: 1
+            files: >-
+              src/lib/browser/engine-lifecycle-guards-a.test.ts
+              src/lib/browser/browse-spa-routes.test.ts
+              src/lib/browser/engine-lifecycle-downloads.test.ts
+              src/lib/browser/browse-interactions.test.ts
+              src/lib/browser/engine-lifecycle-guards-b.test.ts
+              src/lib/browser/engine-lifecycle-core.test.ts
+          - shard: 2
+            files: >-
+              src/lib/research/open-copy.test.ts
+              src/lib/browser/engine-lifecycle-library.test.ts
+              src/lib/browser/browse-signout.test.ts
+              src/lib/browser/browse-forms-and-popups.test.ts
+              src/lib/browser/browse-redaction.test.ts
+              src/lib/browser/browse-account.test.ts
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Browser and lifecycle tests (shard ${{ matrix.shard }}/2)
+        run: npx --no-install vitest run ${{ matrix.files }}
 
   latex-lint:
     name: LaTeX (minimal-thesis, lint tools, TeX skills)
