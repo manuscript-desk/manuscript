@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import { bundledSkillsDir } from "@/lib/app-root";
+import { bundledSkillsDir } from "../app-root.ts";
 
 export const READ_PAPER_WORKSPACE_DIR = ".agents/skills/read-paper";
 

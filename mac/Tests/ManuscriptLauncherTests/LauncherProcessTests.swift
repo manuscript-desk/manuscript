@@ -2,12 +2,14 @@ import Darwin
 import Foundation
 import ManuscriptCore
 import ManuscriptLauncher
+import os
 import Testing
 
 /// A stand-in launcher: `/bin/sh` runs `<folder>/mac/serve.ts`, a shell script, with the arguments the app passes, so `$2` is the folder.
 @MainActor
 private final class FakeLauncher {
-    let folder: URL
+    nonisolated let folder: URL
+    private nonisolated let liveProcessGroup = OSAllocatedUnfairLock<pid_t?>(initialState: nil)
     private(set) var lines: [EventStream.Line] = []
     private(set) var gone: Termination?
     private(set) var goneAt: ContinuousClock.Instant?
@@ -23,15 +25,19 @@ private final class FakeLauncher {
     func start(reapChild: @escaping (pid_t) -> Termination? = LauncherProcess.waitpidReap) throws {
         let config = try ManuscriptConfig.parse(["appDir": folder.path, "node": "/bin/sh", "path": "/usr/bin:/bin", "port": 1]).get()
         let logFD = open("/dev/null", O_WRONLY | O_CLOEXEC)
-        launcher = try LauncherProcess(
+        let process = try LauncherProcess(
             config: config, logFD: logFD, killAfter: killAfter, reapChild: reapChild,
             onLine: { [unowned self] line in lines.append(line) },
             onGone: { [unowned self] how in
                 aliveWhenGone = pids().filter(alive)
+                if aliveWhenGone.isEmpty { liveProcessGroup.withLock { $0 = nil } }
                 goneAt = .now
                 gone = how
                 close(logFD)
             })
+        launcher = process
+        let pid = process.pid
+        liveProcessGroup.withLock { $0 = pid }
     }
 
     /// The pids that the script wrote to `pids`, one per line.
@@ -46,8 +52,10 @@ private final class FakeLauncher {
     }
 
     /// A test that failed can leave the stand-in's group running, so that group is ended here.
-    isolated deinit {
-        if let pid = launcher?.pid, gone == nil || !aliveWhenGone.isEmpty { killpg(pid, SIGKILL) }
+    deinit {
+        if let pid = liveProcessGroup.withLock({ let current = $0; $0 = nil; return current }) {
+            killpg(pid, SIGKILL)
+        }
         try? FileManager.default.removeItem(at: folder)
     }
 }

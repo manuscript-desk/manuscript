@@ -4,7 +4,7 @@ import fs from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import { promisify } from "node:util";
-import { resolveReadPaperFile } from "./read-paper-path";
+import { resolveReadPaperFile } from "./read-paper-path.ts";
 
 export const READER_SOURCE = ".agents/skills/read-paper/scripts/text.py";
 const exec = promisify(execFile);

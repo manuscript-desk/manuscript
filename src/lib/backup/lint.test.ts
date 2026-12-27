@@ -1,11 +1,13 @@
 import path from "node:path";
 import { ESLint } from "eslint";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
+
+vi.setConfig({ testTimeout: 30_000 });
 
 const root = path.resolve(__dirname, "../../..");
+const eslint = new ESLint({ cwd: root });
 
 async function messages(code: string, file: string) {
-  const eslint = new ESLint({ cwd: root });
   const [result] = await eslint.lintText(code, { filePath: path.join(root, file) });
   return result.messages.map((message) => message.ruleId);
 }

@@ -39,7 +39,7 @@ const fail = (message) => {
 const ok = (message) => console.log(`ok   ${message}`)
 
 function board(...args) {
-  const r = spawnSync(process.execPath, ['scripts/board.ts', ...args], { cwd: ROOT, encoding: 'utf8', env: boardEnv })
+  const r = spawnSync(process.execPath, ['--no-warnings=ExperimentalWarning', 'scripts/board.ts', ...args], { cwd: ROOT, encoding: 'utf8', env: boardEnv })
   return { code: r.status, out: r.stdout, err: r.stderr }
 }
 

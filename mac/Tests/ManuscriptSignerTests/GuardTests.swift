@@ -461,15 +461,16 @@ private struct Replay {
 
 @Test(arguments: [false,true]) func incompatiblePeersReceiveSignerOldAndCannotReserve(v1: Bool) throws {
     let (app,a) = try pair(socket:true), (node,b) = try pair(socket:true)
-    let afd = dup(a.fd), bfd = dup(b.fd)
+    let afd = fcntl(a.fd, F_DUPFD_CLOEXEC, 10), bfd = fcntl(b.fd, F_DUPFD_CLOEXEC, 10)
     try #require(afd >= 3 && bfd >= 3)
     let done = DispatchGroup()
     done.enter()
-    DispatchQueue.global().async {
+    // Run the blocking poll loop on an OS thread so it cannot starve behind Swift Testing's cooperative pool on small runners.
+    Thread.detachNewThread {
         _ = Signer.run(arguments:["--app-fd",String(afd),"--node-fd",String(bfd)],policy:ProductionChromePolicy())
         done.leave()
     }
-    defer { shutdown(app.fd,SHUT_RDWR); #expect(done.wait(timeout:.now()+2) == .success) }
+    defer { shutdown(app.fd,SHUT_RDWR); shutdown(node.fd,SHUT_RDWR); #expect(done.wait(timeout:.now()+10) == .success) }
     try node.nonblocking()
     if v1 { try node.writeAll(Data([77,83,66,82,1])) }
     else {
@@ -477,7 +478,7 @@ private struct Replay {
             body:Data(#"{"op":"hello","rid":1,"contractDigest":"other"}"#.utf8)).encoded())
     }
     var frames = Frames()
-    let deadline = ContinuousClock.now + .seconds(2)
+    let deadline = ContinuousClock.now + .seconds(10)
     while ContinuousClock.now < deadline {
         if let data = try node.readChunk(), let frame = try frames.feed(data).first {
             let reply = try StrictJSON.parse(frame.body)
