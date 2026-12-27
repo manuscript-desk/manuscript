@@ -15,7 +15,7 @@ permissions:
 jobs:
   node:
     name: Node (hygiene, lint, typecheck, test, build, skills)
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-4vcpu-ubuntu-2404
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v7
@@ -28,9 +28,6 @@ jobs:
       - uses: astral-sh/setup-uv@v7
         with:
           enable-cache: false
-
-      - name: Install ripgrep if missing
-        run: if ! command -v rg >/dev/null; then sudo apt-get update && sudo apt-get install -y --no-install-recommends ripgrep; fi
 
       - name: Install dependencies
         run: npm ci
@@ -55,7 +52,7 @@ jobs:
 
   latex:
     name: LaTeX (minimal-thesis, lint tools, biber)
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-4vcpu-ubuntu-2404
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v7
@@ -117,7 +114,7 @@ jobs:
 
   macos:
     name: macOS (Swift tests, bundle tests, pdfthumb)
-    runs-on: macos-15
+    runs-on: blacksmith-6vcpu-macos-m4
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v7
