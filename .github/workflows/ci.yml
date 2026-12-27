@@ -12,6 +12,10 @@ concurrency:
 permissions:
   contents: read
 
+env:
+  TINYTEX_VERSION: v2026.12.04
+  TINYTEX_PACKAGES: babel-english biber biblatex carlisle cleveref csquotes enumitem fontaxes kastrup latexindent logreq microtype mweights newtx newtxtt oberdiek setspace siunitx tex-gyre translations txfonts xpatch xstring
+
 jobs:
   node:
     name: Node (hygiene, lint, typecheck, test, build, skills)
@@ -28,9 +32,6 @@ jobs:
       - uses: astral-sh/setup-uv@v7
         with:
           enable-cache: false
-
-      - name: Install ripgrep if missing
-        run: if ! command -v rg >/dev/null; then sudo apt-get update && sudo apt-get install -y --no-install-recommends ripgrep; fi
 
       - name: Install dependencies
         run: npm ci
@@ -53,10 +54,10 @@ jobs:
       - name: Bundled skill tests
         run: make test-skills
 
-  latex:
-    name: LaTeX (minimal-thesis, lint tools, biber)
+  latex-lint:
+    name: LaTeX (minimal-thesis, lint tools, TeX skills)
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
 
@@ -69,31 +70,36 @@ jobs:
         with:
           enable-cache: false
 
-      - name: Install TeX Live and lint tools
+      - name: Restore TinyTeX cache
+        id: tinytex-cache
+        uses: actions/cache@v6
+        with:
+          path: ~/.TinyTeX
+          key: tinytex-v2-linux-x64-${{ env.TINYTEX_VERSION }}-${{ hashFiles('.github/workflows/ci.yml') }}
+
+      - name: Install TinyTeX and required TeX packages
+        if: steps.tinytex-cache.outputs.cache-hit != 'true'
+        run: |
+          curl -fsSL "https://github.com/rstudio/tinytex-releases/releases/download/${TINYTEX_VERSION}/TinyTeX-1-linux-x86_64-${TINYTEX_VERSION}.tar.xz" \
+            | tar -xJ -C "$HOME"
+          "$HOME/.TinyTeX/bin/x86_64-linux/tlmgr" update --self
+          "$HOME/.TinyTeX/bin/x86_64-linux/tlmgr" install $TINYTEX_PACKAGES
+
+      - name: Expose TinyTeX on PATH
+        run: echo "$HOME/.TinyTeX/bin/x86_64-linux" >> "$GITHUB_PATH"
+
+      - name: Install lightweight lint and PDF tools
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends \
-            texlive-latex-recommended \
-            texlive-latex-extra \
-            texlive-extra-utils \
-            texlive-plain-generic \
-            texlive-science \
-            texlive-bibtex-extra \
-            texlive-fonts-recommended \
-            texlive-fonts-extra \
-            lmodern \
-            tex-gyre \
-            texlive-lang-english \
+            chktex \
+            poppler-utils \
             libyaml-tiny-perl \
             libfile-homedir-perl \
             libunicode-linebreak-perl \
             liblog-dispatch-perl \
             liblog-log4perl-perl \
-            libfile-which-perl \
-            biber \
-            latexmk \
-            chktex \
-            poppler-utils
+            libfile-which-perl
           latexindent --version
           chktex --version
           biber --version
@@ -109,11 +115,32 @@ jobs:
       - name: LaTeX and lint-tool tests
         run: make test-lint-tools
 
-      - name: Bundled skill tests with TeX and Biber
+      - name: Bundled TeX skill tests
+        env:
+          REQUIRE_LATEX: "1"
+        run: make test-skills-latex
+
+  latex-biber:
+    name: LaTeX (Biber differential tests)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: astral-sh/setup-uv@v7
+        with:
+          enable-cache: false
+
+      - name: Install Ubuntu Biber
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends biber
+          biber --version
+
+      - name: Bundled Biber skill tests
         env:
           REQUIRE_BIBER: "1"
-          REQUIRE_LATEX: "1"
-        run: make test-skills
+        run: make test-skills-biber
 
   macos:
     name: macOS (Swift tests, bundle tests, pdfthumb)

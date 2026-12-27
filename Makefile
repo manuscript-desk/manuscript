@@ -1,6 +1,6 @@
 NPX := npx --no-install
 
-.PHONY: hygiene lint typecheck test build test-mac test-skills test-lint-tools test-example pdf-reader test-pdf-jail pdf-thumb test-pdf-thumb check
+.PHONY: hygiene lint typecheck test build test-mac test-skills test-skills-biber test-skills-latex test-lint-tools test-example pdf-reader test-pdf-jail pdf-thumb test-pdf-thumb check
 
 hygiene:
 	node scripts/check-repo-hygiene.mjs
@@ -32,6 +32,12 @@ test-skills:
 	node .agents/skills/verify-manuscript/scripts/test-mac-cleanup.mjs
 	node .agents/skills/verify-manuscript/scripts/test-origin-guard.mjs
 	node .agents/skills/verify-manuscript/scripts/test-board-workspace.mjs
+
+test-skills-biber:
+	uv run skills/read-paper/tests/test_bib_biber.py
+
+test-skills-latex:
+	uv run skills/read-paper/tests/test_bib_latex.py
 
 test-lint-tools:
 	REQUIRE_LINT_TOOLS=1 REQUIRE_PDFLATEX=1 $(NPX) vitest run \
