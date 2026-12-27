@@ -17,6 +17,55 @@ env:
   TINYTEX_PACKAGES: babel-english biber biblatex carlisle cleveref csquotes enumitem fontaxes kastrup latexindent logreq microtype mweights newtx newtxtt oberdiek setspace siunitx tex-gyre translations txfonts xpatch xstring
 
 jobs:
+  changes:
+    name: Detect affected jobs
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      latex: ${{ steps.detect.outputs.latex }}
+      macos: ${{ steps.detect.outputs.macos }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 2
+
+      - name: Classify changed paths
+        id: detect
+        run: |
+          if [ "${{ github.event_name }}" != "pull_request" ]; then
+            echo "latex=true" >> "$GITHUB_OUTPUT"
+            echo "macos=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          if ! files="$(git diff --name-only HEAD^1 HEAD 2>/dev/null)" || [ -z "$files" ]; then
+            echo "latex=true" >> "$GITHUB_OUTPUT"
+            echo "macos=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          echo "Changed files:"
+          printf '%s\n' "$files"
+
+          latex=false
+          macos=false
+
+          if printf '%s\n' "$files" | grep -qE '^(package\.json|package-lock\.json|Makefile|vitest\.config\.ts|tsconfig.*\.json|\.github/workflows/ci\.yml)$'; then
+            latex=true
+            macos=true
+          fi
+
+          if printf '%s\n' "$files" | grep -qE '^(examples/|skills/read-paper/|src/lib/figures/|src/lib/latex/|src/lib/research/quote-notes|src/lib/mcp/thesis-ops|src/lib/thesis/metadata|src/experiment-map/chapter/|scripts/tex-jail)'; then
+            latex=true
+          fi
+
+          if printf '%s\n' "$files" | grep -qE '^(mac/|assets/|src/lib/figures/preview|src/lib/browser/signer|scripts/pdf-reader)'; then
+            macos=true
+          fi
+
+          echo "latex=$latex" >> "$GITHUB_OUTPUT"
+          echo "macos=$macos" >> "$GITHUB_OUTPUT"
+
   node-checks:
     name: Node (hygiene, lint, typecheck, build, skills)
     runs-on: ubuntu-latest
@@ -113,6 +162,8 @@ jobs:
 
   latex-lint:
     name: LaTeX (minimal-thesis, lint tools, TeX skills)
+    needs: changes
+    if: needs.changes.outputs.latex == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -179,6 +230,8 @@ jobs:
 
   latex-biber:
     name: LaTeX (Biber differential tests)
+    needs: changes
+    if: needs.changes.outputs.latex == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -201,6 +254,8 @@ jobs:
 
   macos-swift:
     name: macOS (Swift and bundle tests)
+    needs: changes
+    if: needs.changes.outputs.macos == 'true'
     runs-on: macos-15
     timeout-minutes: 20
     steps:
@@ -227,6 +282,8 @@ jobs:
 
   macos-pdfthumb:
     name: macOS (PDF thumbnail helper tests)
+    needs: changes
+    if: needs.changes.outputs.macos == 'true'
     runs-on: macos-15
     timeout-minutes: 20
     steps:
@@ -250,3 +307,35 @@ jobs:
 
       - name: PDF thumbnail helper tests
         run: make test-pdf-thumb
+
+  ci:
+    name: CI
+    needs:
+      - changes
+      - node-checks
+      - node-unit
+      - node-browser
+      - latex-lint
+      - latex-biber
+      - macos-swift
+      - macos-pdfthumb
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Verify all required jobs succeeded or were skipped
+        run: |
+          for result in \
+            "${{ needs.changes.result }}" \
+            "${{ needs.node-checks.result }}" \
+            "${{ needs.node-unit.result }}" \
+            "${{ needs.node-browser.result }}" \
+            "${{ needs.latex-lint.result }}" \
+            "${{ needs.latex-biber.result }}" \
+            "${{ needs.macos-swift.result }}" \
+            "${{ needs.macos-pdfthumb.result }}"; do
+            if [ "$result" != "success" ] && [ "$result" != "skipped" ]; then
+              echo "Upstream job did not succeed: $result" >&2
+              exit 1
+            fi
+          done
